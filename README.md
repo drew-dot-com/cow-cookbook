@@ -1,36 +1,48 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# CoW Cookbook
 
-## Getting Started
+Copy-paste recipes for embedding [CoW Swap](https://swap.cow.fi) into the surfaces devs actually ship today.
 
-First, run the development server:
+**Unofficial.** Built as a follow-up to a cold DM to the CoW founders. If they like it, great — if not, it still ships and other builders get something useful.
+
+## What's inside
+
+| Recipe | Status |
+| --- | --- |
+| Next.js Server Action (the universal one) | ✅ ready |
+| Vercel AI SDK tool-call | ✅ ready |
+| Farcaster Frame v2 / Mini App | ✅ ready |
+| Telegram Mini App | ✅ ready |
+| Safe{Wallet} App | ✅ ready |
+| Hono + x402 endpoint | ✅ ready |
+| Discord bot | ✅ ready |
+
+Every recipe targets `@cowprotocol/cow-sdk` v6 / `@cowprotocol/sdk-trading` and the public CoW orderbook API. No custodial backend. No infra to operate.
+
+## Run locally
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+pnpm install
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open <http://localhost:3000>.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Deploy
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+This is a static-friendly Next.js site. Push to GitHub and import on Vercel — no environment variables required for the cookbook itself. (Recipes themselves reference `BASE_RPC_URL` etc. for *your* implementation, not for the cookbook site.)
 
-## Learn More
+## Contributing
 
-To learn more about Next.js, take a look at the following resources:
+PRs welcome. The bar:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Real, runnable code — no pseudocode.
+2. Real wallet flow — quote, sign, post, done.
+3. No custodial backend — the user signs, period.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Each recipe lives in `app/recipes/_content/<slug>.tsx`. Register it in `lib/recipes.ts` and the route picks it up.
 
-## Deploy on Vercel
+## Why
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+CoW's developer story is strong but spread across the SDK monorepo, the docs site, and a few example repos. Devs shipping today work in Server Actions, AI tool-calls, Frames, Telegram Mini Apps, Safe apps, Discord bots, and x402 endpoints. This site is a cookbook for that surface area.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+If you're from CoW DAO and want to fork this into the official org — please do.
