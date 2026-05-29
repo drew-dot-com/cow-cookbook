@@ -2,7 +2,7 @@
 
 Copy-paste recipes for embedding [CoW Swap](https://swap.cow.fi) into the surfaces devs actually ship today.
 
-**Unofficial.** Built as a follow-up to a cold DM to the CoW founders. If they like it, great — if not, it still ships and other builders get something useful.
+**Unofficial.** An independent, open resource for builders integrating CoW Swap.
 
 ## What's inside
 
@@ -45,4 +45,4 @@ Each recipe lives in `app/recipes/_content/<slug>.tsx`. Register it in `lib/reci
 
 CoW's developer story is strong but spread across the SDK monorepo, the docs site, and a few example repos. Devs shipping today work in Server Actions, AI tool-calls, Frames, Telegram Mini Apps, Safe apps, Discord bots, and x402 endpoints. This site is a cookbook for that surface area.
 
-If you're from CoW DAO and want to fork this into the official org — please do.
+Fork it, adapt it, ship it.
